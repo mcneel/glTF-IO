@@ -108,18 +108,27 @@ namespace Import_glTF
 
       if (glTF.Images != null)
       {
+        bool hasUnsupportedImages = false;
+
         for (int i = 0; i < glTF.Images.Length; i++)
         {
           glTFLoader.Schema.Image img = glTF.Images[i];
 
-          if(img.MimeType == glTFLoader.Schema.Image.MimeTypeEnum.image_ktx2)
+          if(img.MimeType == glTFLoader.Schema.Image.MimeTypeEnum.image_ktx2 ||
+             img.MimeType == glTFLoader.Schema.Image.MimeTypeEnum.image_webp)
           {
             images.Add(null);
+            hasUnsupportedImages = true;
           }
           else
           {
             images.Add(new ImageHolder(this, img.Name, i));
           }
+        }
+
+        if (hasUnsupportedImages)
+        {
+          RhinoApp.WriteLine(Rhino.UI.LOC.STR("Some textures use an unsupported image format. Their materials were imported without them."));
         }
       }
 
@@ -369,8 +378,8 @@ namespace Import_glTF
 
       ImageHolder holder = images[texture.Source.Value];
 
-      //We can have null textures from basisu textures we can't decode
-      //The image type is glTFLoader.Schema.Image.MimeTypeEnum.image_ktx2
+      //We can have null textures from basisu or webp textures we can't decode
+      //The image type is glTFLoader.Schema.Image.MimeTypeEnum.image_ktx2 or image_webp
       if (holder == null)
       {
         return null;
@@ -394,8 +403,8 @@ namespace Import_glTF
 
       ImageHolder holder = images[texture.Source.Value];
 
-      //We can have null textures from basisu textures we can't decode
-      //The image type is glTFLoader.Schema.Image.MimeTypeEnum.image_ktx2
+      //We can have null textures from basisu or webp textures we can't decode
+      //The image type is glTFLoader.Schema.Image.MimeTypeEnum.image_ktx2 or image_webp
       if (holder == null)
       {
         return null;

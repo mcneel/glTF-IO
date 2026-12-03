@@ -167,6 +167,9 @@ namespace glTFLoader.Schema {
 
             [EnumMember(Value = "image/ktx2")]
             image_ktx2,
+
+            [EnumMember(Value = "image/webp")]
+            image_webp,
         }
     }
 }
