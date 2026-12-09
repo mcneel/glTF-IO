@@ -128,7 +128,7 @@ namespace Import_glTF
 
         if (hasUnsupportedImages)
         {
-          RhinoApp.WriteLine(Rhino.UI.LOC.STR("Some textures use an unsupported image format. Their materials were imported without them."));
+          RhinoApp.WriteLine(Rhino.UI.Localization.LocalizeString("Some textures use an unsupported image format. Their materials were imported without them.", 4));
         }
       }
 
