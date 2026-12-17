@@ -9,6 +9,7 @@
     <WarningLevel>4</WarningLevel>
     <GenerateResourceUsePreserializedResources>True</GenerateResourceUsePreserializedResources>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <Configurations>Debug;Release;DebugiOS;ReleaseiOS</Configurations>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -61,9 +62,21 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Management" />
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="!$(Configuration.EndsWith('iOS'))">
     <ProjectReference Include="..\..\..\..\DotNetSDK\Eto\src\Eto\Eto.csproj" Private="False" ExcludeAssets="all" />
     <ProjectReference Include="..\..\..\..\DotNetSDK\Rhino.UI\Rhino.UI.csproj" Private="False" ExcludeAssets="all" />
+    <ProjectReference Include="..\..\..\..\DotNetSDK\rhinocommon\dotnet\RhinoCommon.csproj" Private="False" ExcludeAssets="all" />
+    <ProjectReference Include="..\glTFExtensions\glTFExtensions.csproj" />
+    <ProjectReference Include="..\glTFLoader\glTFLoader.csproj" />
+  </ItemGroup>
+  <PropertyGroup Condition="$(Configuration) == 'DebugiOS' or $(Configuration) == 'ReleaseiOS'">
+    <TargetExt>.dll</TargetExt>
+    <OutputPath>$(RhinoBinDir)\$(Configuration)\Plug-ins\</OutputPath>
+    <DefineConstants>ON_RUNTIME_APPLE;ON_RUNTIME_APPLE_IOS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="$(Configuration) == 'DebugiOS' or $(Configuration) == 'ReleaseiOS'">
+    <ProjectReference Include="..\..\..\..\DotNetSDK\Eto\src\Eto\Eto.csproj" Private="False" ExcludeAssets="all" />
+    <ProjectReference Include="..\..\..\..\DotNetSDK\Rhino.UI\Rhino.UI.csproj" Private="False" ExcludeAssets="all" SetConfiguration="Configuration=$(Configuration)" />
     <ProjectReference Include="..\..\..\..\DotNetSDK\rhinocommon\dotnet\RhinoCommon.csproj" Private="False" ExcludeAssets="all" />
     <ProjectReference Include="..\glTFExtensions\glTFExtensions.csproj" />
     <ProjectReference Include="..\glTFLoader\glTFLoader.csproj" />
