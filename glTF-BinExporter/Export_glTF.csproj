@@ -9,7 +9,7 @@
     <WarningLevel>4</WarningLevel>
     <GenerateResourceUsePreserializedResources>True</GenerateResourceUsePreserializedResources>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <Configurations>Debug;Release;DebugiOS;ReleaseiOS</Configurations>
+    <Configurations>Debug;Release;DebugiOS;ReleaseiOS;DebugAndroid;ReleaseAndroid</Configurations>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -69,6 +69,10 @@
     <ProjectReference Include="..\glTFExtensions\glTFExtensions.csproj" />
     <ProjectReference Include="..\glTFLoader\glTFLoader.csproj" />
   </ItemGroup>
+  <PropertyGroup Condition="$(RhinoPlatform) == 'Android'">
+    <OutputPath>$(RhinoPlugInOutputDir)</OutputPath>
+    <DefineConstants>$(DefineConstants);ON_RUNTIME_LINUX;ON_RUNTIME_ANDROID</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup Condition="$(Configuration) == 'DebugiOS' or $(Configuration) == 'ReleaseiOS'">
     <TargetExt>.dll</TargetExt>
     <OutputPath>$(RhinoBinDir)\$(Configuration)\Plug-ins\</OutputPath>
